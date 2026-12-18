@@ -124,8 +124,8 @@
   }
   function road() {
     const loop = model.exposure?.phaseELoop || {};
-    return `<div class="rm-section">
-      ${heading('Roadmap sequence', `<div class="rm-inline">${['gates','coins','direction','risk','findings'].map(k => button('jump', k[0].toUpperCase()+k.slice(1), k)).join('')}</div>`)}
+    return `<div class="rm-section" id="rm-sequence">
+      ${heading('Roadmap sequence')}
       <p>What-if picks stay separate from actual purchases. Coin projections follow roadmap order and exclude UNREAD prices.</p>
       <div class="rm-road">${row(list(model.phases).filter(p => /^[A-E]$/.test(p.id)), p => `
         <div class="rm-phase">
@@ -237,6 +237,7 @@
     bound.innerHTML = (verdictPill ? '' : pill(actual?.verdict,actual?.tone)) + strip(ledger) +
       '<div role="status" id="rm-feedback"></div>' + retention() + road() + gates() +
       coins() + direction() + radar() + reference();
+    window.Workspace?.roadmap(model);
     bound.querySelectorAll('details').forEach(d => { d.open = opened.has(d.dataset.key); });
     if (restore) {
       const match = focused.id ? document.getElementById(focused.id) :

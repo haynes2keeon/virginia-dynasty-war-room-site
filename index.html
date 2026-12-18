@@ -6,21 +6,23 @@
   <meta name="theme-color" content="#101411">
   <title>Virginia | War Room</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="styles.css?v=20261218k1">
-  <link rel="stylesheet" href="roadmap.css?v=20261218k1">
-  <link rel="stylesheet" href="kpi.css?v=20261218k1">
+  <link rel="stylesheet" href="styles.css?v=20261218tabs2">
+  <link rel="stylesheet" href="roadmap.css?v=20261218tabs2">
+  <link rel="stylesheet" href="kpi.css?v=20261218tabs2">
   <script src="ability-catalog.js" defer></script>
-  <script src="roadmap-data.js?v=20261218k1" defer></script>
-  <script src="roadmap-engine.js?v=20261218k1" defer></script>
-  <script src="roadmap.js?v=20261218k1" defer></script>
-  <script src="kpi-data.js?v=20261218k1" defer></script>
-  <script src="kpi-engine.js?v=20261218k1" defer></script>
-  <script src="kpi.js?v=20261218k1" defer></script>
-  <script src="app.js?v=20261218k1" defer></script>
+  <script src="roadmap-data.js?v=20261218tabs2" defer></script>
+  <script src="roadmap-engine.js?v=20261218tabs2" defer></script>
+  <script src="roadmap.js?v=20261218tabs2" defer></script>
+  <script src="kpi-data.js?v=20261218tabs2" defer></script>
+  <script src="kpi-engine.js?v=20261218tabs2" defer></script>
+  <script src="kpi.js?v=20261218tabs2" defer></script>
+  <link rel="stylesheet" href="workspace.css?v=20261218tabs2">
+  <script src="workspace.js?v=20261218tabs2" defer></script>
+  <script src="app.js?v=20261218tabs2" defer></script>
 </head>
 <body>
   <div class="app-shell">
-    <aside class="sidebar">
+    <aside class="sidebar" id="sidebar">
       <a class="brand" href="#overview"><span class="brand-mark" id="brand-mark">V</span><span><b id="brand-team">VIRGINIA</b><small>WAR ROOM</small></span></a>
       <div class="nav-label">WORKSPACE</div>
       <nav aria-label="Main navigation">
@@ -40,10 +42,11 @@
       </div>
     </aside>
     <main class="main">
-      <header class="topbar"><div class="crumb"><span id="team-title">VIRGINIA</span> <span>/</span> DYNASTY CONTROL</div><div class="top-meta"><span class="live-dot"></span> LOCAL WORKSPACE <span class="avatar" id="team-avatar">V</span></div></header>
-      <section class="page-head"><div><div class="eyebrow">ENTERPRISE WAR ROOM <span class="badge">FOUNDATION</span></div><h1 id="page-title">Virginia War Room</h1><p>One entry updates the connected player, roster, recruiting, and economy views.</p></div><div class="head-actions"><button class="button ghost" id="export-button">Export local backup</button><label class="button primary" for="import-file">Review import</label><input id="import-file" type="file" accept=".json,.csv" hidden></div></section>
+      <header class="topbar"><button type="button" id="menu-toggle" aria-controls="sidebar" aria-expanded="false">☰ Menu</button><div class="crumb"><span id="team-title">VIRGINIA</span> <span>/</span> DYNASTY CONTROL</div><div id="live-strip"><span id="season-live"></span><span id="level-live"></span><span id="coins-live"></span><span id="risk-live"></span></div><div class="top-meta"><span class="live-dot"></span> LOCAL WORKSPACE <span class="avatar" id="team-avatar">V</span></div></header>
+      <section class="page-head"><div><div id="page-title" class="eyebrow">Virginia War Room</div><h1 id="module-title">Overview</h1></div><div class="head-actions"><button class="button ghost" id="export-button">Export local backup</button><label class="button primary" for="import-file">Review import</label><input id="import-file" type="file" accept=".json,.csv" hidden></div></section>
+      <nav id="subnav" aria-label="Section views"></nav>
       <div id="notice" class="notice" role="status" hidden></div>
-      <section id="overview" class="hero-card"><div class="hero-copy"><div class="eyebrow">DATA FOUNDATION <span class="hero-line"></span></div><h2>Start with the players.<br><em>Build everything on a reliable roster.</em></h2><p>The College Player DB is the shared person record. Recruiting, roster status, XP, purchases, and game results link back to that record or its event ID.</p><a href="#players" class="text-link">Open player database <span>→</span></a></div><div class="hero-art" aria-hidden="true"><div class="ring ring-one"></div><div class="ring ring-two"></div><div class="hero-v">V</div><div class="hero-caption">PLAYER<br>FOUNDATION</div></div></section>
+      <section id="overview"><div class="brief"><div><div class="eyebrow">Draft-retention window</div><h2 id="brief-status">Checking balance…</h2><p id="brief-copy"></p><a href="#roadmap">Open roadmap →</a></div><div><div class="eyebrow">Highest exposure</div><h3 id="brief-risk"></h3><a href="#roadmap/risk">View risk radar →</a></div></div></section>
       <section class="stat-grid" aria-label="Database summary">
         <article class="stat-card"><div class="stat-top">COLLEGE PLAYERS <span>01</span></div><strong id="stat-players">—</strong><small>Unique player records</small></article>
         <article class="stat-card"><div class="stat-top">COACH XP <span>02</span></div><strong id="stat-xp">0</strong><small>Opening balance plus actual XP entries</small></article>

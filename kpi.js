@@ -400,6 +400,7 @@
       if (form && reset !== key) drafts[key] = fields(form);
     }
     bound.innerHTML = coverage(m,data) + `<div id="kpi-team-scoring">${teamScoring(m,data)}</div>`;
+    window.Workspace?.kpis(m);
     const cell = selected && bound.querySelector(`.kpi-cell[data-row="${selected.dataset.row}"][data-col="${selected.dataset.col}"]`);
     inspect(bound,cell || bound.querySelector('.kpi-cell'));
     if (left && cell) bound.querySelector('.kpi-matrix').scrollLeft = left;

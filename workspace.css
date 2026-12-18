@@ -1,0 +1,51 @@
+[data-inactive],#recruiting-rows tr[hidden] {display:none!important}
+html {scroll-behavior:auto;scroll-padding-top:124px}
+.main {margin:0 auto;font-variant-numeric:tabular-nums}
+.sidebar {overflow:auto;z-index:6}
+.sidebar nav {flex-shrink:0}
+.sidebar .nav-link.active {background:#263342;color:white;box-shadow:inset 3px 0 #f59351}
+.sidebar .nav-link i,.sidebar .nav-link.active span,.main .eyebrow {color:#efae78}
+.sidebar .nav-link:hover {background:#25302b}
+#overview .stat-card strong,.main .stat-top span {color:var(--text)}
+.main .stat-card small,.main .stat-top {font-size:12px}
+.main .button.primary {background:color-mix(in srgb,var(--green) 72%,#526991);color:white}
+.main .button.primary:hover {filter:brightness(1.2)}
+.topbar {position:sticky;top:0;background:var(--bg);z-index:5;gap:12px}
+#live-strip {display:flex;gap:16px;align-items:center;font:600 13px var(--sans)}
+#live-strip span:empty {display:none}
+#coins-live {color:#efae78}
+#menu-toggle {display:none}
+.page-head {align-items:center;padding:24px 0 16px}
+.page-head h1 {font:700 clamp(24px,3vw,34px) var(--display);margin:4px 0 0}
+#subnav {position:sticky;top:68px;z-index:4;background:var(--bg);display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:thin;margin-bottom:18px}
+#subnav a {font:600 14px var(--sans);color:var(--muted);text-decoration:none;white-space:nowrap;padding:12px 15px;border-bottom:3px solid transparent}
+#subnav a:hover {background:var(--panel2);color:white}
+#subnav a[aria-current] {color:var(--text);border-color:#f59351}
+#subnav a:focus-visible {outline:2px solid #efae78;outline-offset:-3px}
+.brief {display:grid;grid-template-columns:3fr 2fr;gap:28px;background:linear-gradient(110deg,#1c2b40,#18212d);border:1px solid #304258;border-radius:9px;padding:clamp(20px,3vw,36px);margin-bottom:16px}
+.brief>div+div {padding-left:28px;border-left:1px solid #415064}
+.brief h2,.brief h3 {margin:12px 0;font:600 clamp(19px,2vw,25px)/1.25 var(--display)}
+.brief h2::first-letter {text-transform:uppercase}
+.brief p {color:#ced6dc;line-height:1.5}
+.brief a {display:inline-block;color:#f4b482;font-weight:600;margin-top:10px;text-decoration:none}
+#overview .content-grid {grid-template-columns:1fr}
+#players .validation-panel {padding:0;border:0}
+#events>.ledger-head,#coaches>.ledger-head,#roster>.ledger-head,#roadmap-root>.rm-section,#kpi-team-scoring>.kpi-section {margin-top:0;padding-top:0;border-top:none}
+#roadmap-root>.rm-section:not([data-inactive])~.rm-section:not([data-inactive]) {margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+@media(max-width:1100px){.top-meta {display:none}.page-head {flex-wrap:wrap}.filter-tools{flex-wrap:wrap}}
+@media(max-width:720px){
+  #menu-toggle {display:block;background:transparent;border:1px solid var(--line);border-radius:6px;color:white;padding:8px;white-space:nowrap}
+  .sidebar {display:none;position:fixed;inset:52px auto 0 0;width:min(280px,85vw);height:auto;box-shadow:10px 10px 24px #0008}
+  .sidebar.expanded {display:block}
+  .sidebar nav {display:block}
+  .sidebar .nav-link {height:42px;font-size:14px}
+  .topbar {height:52px;gap:6px}
+  .topbar .crumb,.topbar .top-meta {display:none}
+  #live-strip {gap:3px 9px;font-size:12px;flex-wrap:wrap;justify-content:flex-end}
+  .page-head {align-items:flex-start;padding:15px 0 8px;gap:10px}
+  .head-actions {flex-wrap:wrap}
+  #subnav {top:52px;gap:0;margin-bottom:12px}
+  #subnav a {font-size:13px;padding:12px 10px}
+  .brief {grid-template-columns:1fr;gap:18px}
+  .brief>div+div {padding:18px 0 0;border:0;border-top:1px solid #415064}
+}
