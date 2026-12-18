@@ -6,13 +6,17 @@
   <meta name="theme-color" content="#101411">
   <title>Virginia | War Room</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="styles.css?v=20261217r1">
-  <link rel="stylesheet" href="roadmap.css?v=20261217r1">
+  <link rel="stylesheet" href="styles.css?v=20261218k1">
+  <link rel="stylesheet" href="roadmap.css?v=20261218k1">
+  <link rel="stylesheet" href="kpi.css?v=20261218k1">
   <script src="ability-catalog.js" defer></script>
-  <script src="roadmap-data.js?v=20261217r1" defer></script>
-  <script src="roadmap-engine.js?v=20261217r1" defer></script>
-  <script src="roadmap.js?v=20261217r1" defer></script>
-  <script src="app.js?v=20261217r1" defer></script>
+  <script src="roadmap-data.js?v=20261218k1" defer></script>
+  <script src="roadmap-engine.js?v=20261218k1" defer></script>
+  <script src="roadmap.js?v=20261218k1" defer></script>
+  <script src="kpi-data.js?v=20261218k1" defer></script>
+  <script src="kpi-engine.js?v=20261218k1" defer></script>
+  <script src="kpi.js?v=20261218k1" defer></script>
+  <script src="app.js?v=20261218k1" defer></script>
 </head>
 <body>
   <div class="app-shell">
@@ -25,6 +29,7 @@
         <a class="nav-link" href="#recruiting"><span>◎</span> Recruiting</a>
         <a class="nav-link" href="#roster"><span>▤</span> Roster</a>
         <a class="nav-link" href="#coaches"><span>♜</span> Coaching staff</a>
+        <a class="nav-link" href="#kpis"><span>▣</span> KPIs</a>
         <a class="nav-link" href="#roadmap"><span>⇢</span> Roadmap <i id="roadmap-nav-flag">v01</i></a>
         <a class="nav-link" href="#events"><span>◷</span> Event ledger <i id="event-nav-count">0</i></a>
         <a class="nav-link" href="#settings"><span>⚙</span> Game settings</a>
@@ -58,6 +63,9 @@
         <div class="ledger-head"><div><div class="eyebrow">WORKBOOK RECONCILIATION</div><h3>Crosswalk ability snapshot</h3></div><button class="button ghost small" id="crosswalk-import" type="button">Import Crosswalk snapshot</button></div><p class="panel-note" id="crosswalk-status">Current tier ownership is imported once as a dated snapshot. Existing sample purchases and event history remain intact; no archived buys or coin movements are replayed.</p><div class="table-wrap"><table><thead><tr><th>COACH</th><th>TREE</th><th>LANE</th><th>CURRENT TIER</th><th>ABILITY AT TIER</th><th>SOURCE</th></tr></thead><tbody id="crosswalk-rows"><tr><td colspan="6" class="empty-cell">No Crosswalk snapshot imported yet.</td></tr></tbody></table></div>
         <div class="ledger-head"><div><div class="eyebrow">ABILITY OWNERSHIP</div><h3>Purchased abilities by coach</h3></div></div><div class="table-wrap"><table><thead><tr><th>COACH</th><th>ABILITY</th><th>ACQUIRED</th><th>COST</th><th>SEASON</th></tr></thead><tbody id="coach-ability-rows"></tbody></table></div>
         <p class="panel-note">XP and coin balances are calculated from each coach’s opening balance plus actual events assigned to that coach. Older entries without a coach assignment remain in the program totals and are not silently attributed.</p>
+      </section>
+      <section id="kpis" class="panel full-panel kpi-panel"><div class="panel-head"><div><div class="eyebrow">KEY PERFORMANCE INDICATORS</div><h3>Lane coverage and team scoring</h3><p>Computed from the staff tiers and results logged in this workspace. Nothing is assumed: a figure stays blank until its data is entered.</p></div><span class="count-pill" id="kpi-coverage-pill">No tier data</span></div>
+        <div id="kpi-root"><p class="panel-note">Loading KPIs…</p></div>
       </section>
       <section id="roadmap" class="panel full-panel roadmap-panel"><div class="panel-head"><div><div class="eyebrow">ARCHITECTURAL ROADMAP · V01 · APPROVED 2026-12-11</div><h3>Roadmap, risk and exposure</h3><p>Roadmap v01 is the controlling document. Ownership, coin math, direction, risk and exposure are computed from the event ledger for the head coach. Prices are screen-verified only: unread prices stay flagged and are excluded from totals. All buys are Principal decisions.</p></div><span class="count-pill" id="roadmap-verdict-pill">Loading…</span></div>
         <div id="roadmap-root"><p class="panel-note">Loading roadmap…</p></div>
