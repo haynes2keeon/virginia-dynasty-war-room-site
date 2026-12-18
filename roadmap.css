@@ -1,0 +1,105 @@
+#roadmap {
+  --rm-positive: color-mix(in srgb, var(--green) 48%, var(--text));
+  --rm-warning: color-mix(in srgb, var(--gold) 68%, var(--text));
+  container-type: inline-size;
+  scroll-margin-top: 12px;
+}
+#roadmap .panel-head {gap:12px;line-height:1.55}
+#roadmap .count-pill {white-space:normal;min-width:22%;overflow-wrap:anywhere}
+#roadmap .eyebrow {color:var(--rm-positive)}
+#roadmap-root {font:12px/1.5 var(--sans);overflow-wrap:anywhere}
+#roadmap-root :is(h3,h4,p,ul) {margin:0}
+#roadmap-root h4 {font:600 15px/1.25 var(--display);letter-spacing:-.02em}
+#roadmap-root p {color:var(--muted)}
+#roadmap-root b {font-weight:600}
+#roadmap-root p b {color:var(--text)}
+#roadmap-root a {color:var(--rm-positive)}
+#roadmap-root ul {padding-left:17px}
+#roadmap-root li + li {margin-top:5px}
+#roadmap-root summary {cursor:pointer;font-weight:600}
+#roadmap-root details {border-top:1px solid var(--line);padding:9px 0}
+#roadmap-root details[open] > * + * {margin-top:8px}
+#roadmap-root :focus-visible {outline:2px solid var(--rm-warning);outline-offset:2px}
+#roadmap-root :is(label,.rm-label) {display:block;color:var(--muted);font:10px/1.5 var(--mono)}
+.rm-label {text-transform:uppercase;letter-spacing:.05em}
+#roadmap-root :is(input,select,textarea) {
+  display:block;width:100%;min-width:0;margin-top:4px;background:var(--bg);
+  border:1px solid var(--line);border-radius:4px;color:var(--text);font:12px var(--sans);padding:8px;
+}
+#roadmap-root progress {display:block;height:6px;width:100%;accent-color:var(--rm-positive)}
+#roadmap-root .button {font-size:11px;min-height:32px;border-color:var(--line);color:var(--text)}
+#roadmap-root .button:hover {border-color:var(--muted)}
+#roadmap-root .button[aria-pressed=true] {color:var(--rm-positive);border-color:currentColor;background:var(--bg)}
+#roadmap-root .button:disabled {opacity:.5;cursor:default}
+#roadmap .rm-good {color:var(--rm-positive)}
+#roadmap .rm-bad {color:var(--red)}
+#roadmap .rm-warn {color:var(--rm-warning)}
+#roadmap .rm-neutral {color:var(--muted)}
+#roadmap .status-tag {background:var(--panel);border-color:currentColor;line-height:1.35;font-size:10px;vertical-align:middle}
+#roadmap-root .rm-stack,.rm-section,.rm-card {display:flex;flex-direction:column;gap:10px;min-width:0}
+.rm-section {margin-top:22px;padding-top:17px;border-top:1px solid var(--line);scroll-margin-top:10px}
+.rm-line,.rm-inline {display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.rm-line {justify-content:space-between;gap:9px}
+.rm-strip,.rm-metrics,.rm-cards,.rm-two {display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.rm-strip {grid-template-columns:1.05fr 1fr 1.15fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.rm-strip > div {background:var(--panel2);padding:14px}
+.rm-strip strong,.rm-metrics strong {font:600 19px/1.35 var(--display);letter-spacing:-.025em;display:block;color:var(--text)}
+.rm-strip [data-action=copy] {align-self:start;margin-top:auto}
+.rm-strip > :nth-child(2) .rm-two {grid-template-columns:.65fr 1.35fr}
+#rm-feedback:not(:empty) {padding:9px 0}
+.rm-copy {height:140px}
+.rm-window {margin-top:12px;border:1px solid var(--line);border-left:3px solid currentColor;border-radius:5px;padding:15px;background:var(--bg)}
+#roadmap-root .rm-window h3 {font-size:20px;color:var(--text)}
+#roadmap-root .rm-window p {margin:7px 0 13px;color:var(--text)}
+.rm-metrics {grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);padding-top:12px}
+.rm-road {margin-top:5px}
+.rm-phase {position:relative;padding:3px 0 18px 31px;border-left:2px solid var(--line);margin-left:16px}
+.rm-phase:last-child {border-left-color:transparent;padding-bottom:0}
+.rm-phase > .rm-line {color:var(--muted);font:10px var(--mono)}
+.rm-phase h3 {color:var(--text)}
+#roadmap-root .rm-phase > p {margin:5px 0 10px}
+.rm-node {position:absolute;top:0;left:-17px;border:1px solid var(--line);border-radius:50%;background:var(--panel2);width:32px;height:32px;display:grid;place-items:center;font:500 14px var(--mono)}
+.rm-node.rm-active {color:var(--rm-positive);border-color:currentColor}
+.rm-cards {grid-template-columns:repeat(auto-fit,minmax(min(232px,100%),1fr));gap:9px}
+.rm-card {padding:13px;border:1px solid var(--line);background:var(--panel2);border-radius:5px;font-size:11px;gap:8px}
+.rm-card.rm-next {border-color:var(--rm-positive)}
+.rm-two h3 + .rm-card {margin-top:9px}
+.rm-order {font:500 13px var(--mono);color:var(--muted)}
+#roadmap-root .rm-components {list-style:none;padding:0;color:var(--muted)}
+.rm-components li {display:flex;gap:6px}
+#roadmap-root .rm-card details {margin-top:auto;padding-bottom:0}
+.rm-card-foot {font:10px/1.5 var(--mono);color:var(--muted)}
+.rm-card-foot:empty {display:none}
+.rm-card-foot button {margin-left:auto}
+.rm-gate,.rm-queue {padding:11px 13px;border:1px solid var(--line);border-radius:4px}
+.rm-queue > .rm-inline {margin:8px 0}
+.rm-gate .rm-inline {font:12px var(--mono);gap:10px}
+.rm-gate .button {min-width:34px}
+#rm-gates .rm-gate {display:grid;grid-template-columns:minmax(0,1fr) auto}
+#rm-gates .rm-gate b {overflow-wrap:normal}
+#roadmap-root .table-wrap {max-height:none;max-width:100%;scrollbar-color:var(--muted) var(--bg)}
+#roadmap-root :is(th,td) {padding:9px 8px;color:var(--text);border-color:var(--line);font-variant-numeric:tabular-nums}
+#roadmap-root th {color:var(--muted);text-transform:uppercase;font-size:10px}
+#roadmap-root tfoot {font-weight:700;background:var(--panel2)}
+#roadmap-root .rm-wrap {white-space:normal;min-width:180px}
+#roadmap-root .rm-wrap:last-child {min-width:245px;color:var(--muted)}
+@container (min-width: 561px) and (max-width: 1025px) {
+  .rm-cards:has(> :nth-child(4)) {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container (max-width: 760px) {
+  .rm-strip {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rm-strip > div:last-child {grid-column:1/-1}
+  .rm-metrics {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #roadmap .panel-head {flex-direction:column}
+}
+@container (max-width: 560px) {
+  .rm-strip,.rm-two,.rm-cards {grid-template-columns:minmax(0,1fr)}
+  .rm-strip .rm-two {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rm-phase {margin-left:10px;padding-left:18px}
+  .rm-node {width:23px;height:23px;left:-12px;font-size:12px}
+  .rm-card {font-size:12px}
+  #roadmap-root .button {min-height:38px}
+  #roadmap-root .rm-window h3 {font-size:18px}
+  #roadmap-root .rm-window .status-tag {margin-top:4px}
+  #roadmap-root :is(input,select) {font-size:16px}
+}
